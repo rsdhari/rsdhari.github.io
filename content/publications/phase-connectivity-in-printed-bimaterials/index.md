@@ -10,6 +10,10 @@ summary: "This study draws on WC–Co microstructures to explore how phase conne
 
 This study draws on WC–Co microstructures to explore how phase connectivity affects the compressive response of two-material structures fabricated by fused filament fabrication.
 
+## Cited by
+
+Lin et al. cite this study of tunable connectivity in printed bi-materials as one of two sources for the same design principle in a different material system. In their lithium-ion battery electrode model, they vary active-particle contacts on a fixed Voronoi tessellation to study how agglomeration affects discharge performance. [Lin et al., *Electrochimica Acta* (2027), §2.1.1, ref. 27](https://doi.org/10.1016/j.electacta.2026.150693).
+
 ## Cite this work
 
 Rahul Singh Dhari, Ian J. Davies (2026). Compressive behaviour of hardmetals-inspired phase connectivity-tunable bi-material structures. *Mechanics of Materials*, 218, 105674.
