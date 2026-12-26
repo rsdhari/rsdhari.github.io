@@ -21,6 +21,8 @@ sections:
         **Cellular structures and composites.** I use experiments and simulation to investigate deformation mechanisms in architected materials.
     design:
       columns: '1'
+  - block: scholar-metrics
+    id: scholar-snapshot
   - block: collection
     id: publications
     content:
