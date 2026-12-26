@@ -2,9 +2,10 @@ schema: hugoblox/author/v1
 slug: me
 is_owner: true
 name:
-  display: Rahul Singh Dhari PhD, MIEAust, MIMMM
+  display: Dr Rahul Singh DHARI
   given: Rahul Singh
   family: Dhari
+postnominals: [PhD, MIEAust, MIMMM]
 role: Computational Mechanics Researcher | Finite Element Analysis | Multiscale Modelling | Python Automation
 links:
   - icon: academicons/orcid

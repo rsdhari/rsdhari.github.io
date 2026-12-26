@@ -1,0 +1,7 @@
+{{- $biography := partial "hbx/blocks/resume-biography-3/block.html" . -}}
+{{- $profile := partial "functions/get_author_profile" (.wcBlock.content.username | default "me") -}}
+{{- with $profile.postnominals -}}
+  {{- $suffix := printf ` <small class="profile-postnominals">%s</small></h1>` (delimit . ", " | htmlEscape) -}}
+  {{- $biography = replace $biography "</h1>" $suffix 1 -}}
+{{- end -}}
+{{- $biography | safeHTML -}}

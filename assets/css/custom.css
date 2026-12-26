@@ -120,6 +120,12 @@ body.page-wrapper :where(strong, b, [aria-current="page"]) {
   padding: 0;
 }
 
+#about .profile-postnominals {
+  font-size: 0.75em;
+  font-weight: var(--text-weight);
+  white-space: nowrap;
+}
+
 #about .resume-biography > div > .grid,
 .page-body article > main > .grid.max-w-prose {
   grid-template-columns: minmax(0, 1fr);

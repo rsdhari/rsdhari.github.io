@@ -2,7 +2,7 @@
 title: ''
 type: landing
 sections:
-  - block: resume-biography-3
+  - block: profile-header
     id: about
     content:
       username: me
