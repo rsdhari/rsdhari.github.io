@@ -17,3 +17,6 @@ links:
   - icon: academicons/researchgate
     url: https://www.researchgate.net/profile/Rahul-Dhari
     label: ResearchGate
+  - icon: academicons/google-scholar
+    url: https://scholar.google.com/citations?user=PPIZ2SkAAAAJ
+    label: Google Scholar
