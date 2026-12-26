@@ -23,3 +23,6 @@ links:
   - icon: academicons/google-scholar
     url: https://scholar.google.com/citations?user=PPIZ2SkAAAAJ
     label: Google Scholar
+  - icon: academicons/scopus
+    url: https://www.scopus.com/authid/detail.uri?authorId=57212024671
+    label: Scopus
