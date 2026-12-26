@@ -1,0 +1,6 @@
+{{- $name := . -}}
+{{- with index hugo.Data.publication_author_profiles $name -}}
+  <a href="{{ . }}" class="underline">{{ $name }}</a>
+{{- else -}}
+  {{- $name -}}
+{{- end -}}
