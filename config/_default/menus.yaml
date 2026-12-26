@@ -1,0 +1,13 @@
+main:
+  - name: About
+    url: /#about
+    weight: 10
+  - name: Research
+    url: /#research
+    weight: 20
+  - name: Skills
+    pageRef: /skills
+    weight: 25
+  - name: Publications
+    pageRef: /publications
+    weight: 30

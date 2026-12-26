@@ -1,0 +1,23 @@
+{{- with .Params.citation -}}
+<meta name="citation_title" content="{{ $.Title }}">
+{{- range $.Params.authors }}
+<meta name="citation_author" content="{{ . }}">
+{{- end }}
+<meta name="citation_publication_date" content="{{ .date }}">
+<meta name="citation_doi" content="{{ .doi }}">
+{{- with .journal }}
+<meta name="citation_journal_title" content="{{ . }}">
+{{- end }}
+{{- with .volume }}
+<meta name="citation_volume" content="{{ . }}">
+{{- end }}
+{{- with .issue }}
+<meta name="citation_issue" content="{{ . }}">
+{{- end }}
+{{- with .firstpage }}
+<meta name="citation_firstpage" content="{{ . }}">
+{{- end }}
+{{- with .lastpage }}
+<meta name="citation_lastpage" content="{{ . }}">
+{{- end }}
+{{- end -}}

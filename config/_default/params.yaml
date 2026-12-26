@@ -1,0 +1,27 @@
+hugoblox:
+  schema: "2.0"
+  identity:
+    name: Dr. RS Dhari
+    type: person
+    description: Research and publications by Rahul Singh Dhari in computational mechanics, materials modelling, and additive manufacturing.
+  theme:
+    mode: system
+    pack: monochrome
+    colors:
+      primary: neutral
+      secondary: neutral
+      neutral: neutral
+  typography:
+    pack: system
+  layout:
+    spacing: compact
+  header:
+    enable: true
+    style: navbar
+    sticky: true
+    search: true
+    theme_toggle: true
+    theme_picker: false
+    language_switcher: false
+  search:
+    enable: true

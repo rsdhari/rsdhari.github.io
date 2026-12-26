@@ -1,0 +1,198 @@
+:root {
+  --reading-width: 44rem;
+  --page-gutter: clamp(1rem, 4vw, 1.5rem);
+  --text-size: 1rem;
+  --heading-size: 1.375rem;
+  --text-weight: 400;
+  --heading-weight: 600;
+  --link-color: #174ea6;
+}
+
+:root.dark {
+  --link-color: #9dc3ff;
+}
+
+/* Keep Hugo Blox's component-specific typography on the same scale. */
+body.page-wrapper {
+  font-family: "Source Sans 3", var(--hb-font-body, system-ui, sans-serif);
+  font-size: var(--text-size);
+  font-weight: var(--text-weight);
+  font-style: normal;
+  line-height: 1.55;
+}
+
+body.page-wrapper :where(*) {
+  font: inherit;
+}
+
+body.page-wrapper :where(
+  h1, h2, h3, h4, h5, h6,
+  .section-subheading,
+  main > .grid.max-w-prose > .font-bold,
+  #research > .max-w-prose > .text-3xl,
+  #publications > .max-w-prose > .text-3xl
+) {
+  font-size: var(--heading-size);
+  font-weight: var(--heading-weight);
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+
+body.page-wrapper :where(strong, b, [aria-current="page"]) {
+  font-weight: var(--heading-weight);
+}
+
+.page-body,
+#site-header > .navbar {
+  width: min(var(--reading-width), calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
+}
+
+#site-header > .navbar,
+.page-body article:has(> main),
+.page-body article > main {
+  padding-inline: 0;
+}
+
+/* Use the page container for content width, including on wide screens. */
+.page-body > .max-w-prose,
+.page-body article > main,
+.page-body article > main > :is(.prose, .max-w-prose),
+.page-body > .flex > .container:has(.view-citation) {
+  max-width: none;
+  width: 100%;
+}
+
+.page-body article > main > :is(.prose, .max-w-prose) {
+  margin-inline: 0;
+}
+
+.page-body > .max-w-screen-xl:has(> article > main) > :is(.hb-sidebar-container, .hb-toc) {
+  display: none;
+}
+
+/* Keep empty title metadata from reserving space above the page content. */
+.page-body article > main > h1 + .mt-4.mb-16:not(:has(> :not(:empty))) {
+  display: none;
+}
+
+.page-body article > main > h1 + .mt-4.mb-16:not(:has(> :not(:empty))) + .prose {
+  margin-block-start: 1.5rem;
+}
+
+#site-header.header {
+  border: 0;
+  box-shadow: none;
+}
+
+#site-header .navbar > div:has(> .navbar-brand) {
+  display: none;
+}
+
+#site-header .navbar > div:has(> [data-search-toggle]) {
+  margin-inline-start: auto;
+}
+
+#site-header .nav-link,
+.page-body a[href] {
+  color: var(--link-color);
+}
+
+.page-body :where(.prose, .view-citation) a[href],
+#site-header .nav-link:hover,
+#site-header .nav-link:focus-visible,
+#site-header .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.page-body {
+  overflow-wrap: anywhere;
+  padding-block-end: 2rem;
+}
+
+#about {
+  padding-block: clamp(2rem, 5vw, 3rem) 1rem;
+}
+
+#about .resume-biography {
+  padding: 0;
+}
+
+#about .resume-biography > div > .grid,
+.page-body article > main > .grid.max-w-prose {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#about .resume-biography > div > .grid > div {
+  grid-column: auto;
+}
+
+#about .resume-biography > div > .grid > :first-child {
+  align-items: flex-start;
+  text-align: start;
+}
+
+#research,
+#publications {
+  padding-block: 1.5rem;
+}
+
+#research > div:not(.home-section-bg),
+#research .prose,
+#publications > div:not(.home-section-bg),
+#publications .view-citation {
+  max-width: none;
+  padding-inline: 0;
+}
+
+#research > .max-w-prose,
+#publications > .max-w-prose {
+  align-items: stretch;
+  gap: 0;
+}
+
+#research > .max-w-prose > .text-3xl,
+#publications > .max-w-prose > .text-3xl {
+  margin-bottom: 1rem;
+}
+
+#research .prose > :first-child,
+#publications > .flex > .container,
+#publications > .container > .flex {
+  margin-top: 0;
+}
+
+#publications > .container > .flex {
+  justify-content: flex-start;
+}
+
+.page-body .view-citation {
+  width: 100%;
+}
+
+.page-body > .max-w-prose:has(> article.prose) {
+  display: block;
+}
+
+.page-body > .max-w-prose > article.prose {
+  max-width: none;
+  text-align: start;
+}
+
+.page-body > .max-w-prose + .flex > .container:has(.view-citation) {
+  margin-top: 1.5rem;
+}
+
+@media (width < 64rem) {
+  #site-header .navbar > label[for="nav-toggle"] {
+    order: 0;
+  }
+
+  #site-header .navbar :where(button, label[for]) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
+  }
+}
