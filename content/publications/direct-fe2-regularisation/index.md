@@ -5,10 +5,10 @@ date: "2025-04-25"
 publication_types: ["article-journal"]
 publication: {"name": "Composite Structures", "volume": "366", "pages": "119180"}
 citation: {"doi": "10.1016/j.compstruct.2025.119180", "date": "2025/08", "journal": "Composite Structures", "volume": "366", "firstpage": "119180"}
-summary: "This paper examines regularisation in direct FE² multiscale models for fused-filament fabricated parts."
+summary: "This paper examines regularisation in Direct FE² multiscale models for fused-filament fabricated parts."
 ---
 
-This paper examines regularisation in direct FE² multiscale models for fused-filament fabricated parts.
+This paper examines regularisation in Direct FE² multiscale models for fused-filament fabricated parts.
 
 ## Cite this work
 

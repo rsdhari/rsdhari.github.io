@@ -16,7 +16,7 @@ sections:
       text: |-
         **WC–Co hardmetals.** I study how the connectivity of tungsten carbide and cobalt phases affects mechanical response and residual thermal stresses.
 
-        **Additive manufacturing.** My work uses direct FE² to model failure in fused-filament fabricated parts and examines how constitutive behaviour affects printed auxetic structures.
+        **Additive manufacturing.** My work uses Direct FE² to model failure in fused-filament fabricated parts and examines how constitutive behaviour affects printed auxetic structures.
 
         **Cellular structures and composites.** I use experiments and simulation to investigate deformation mechanisms in architected materials.
     design:

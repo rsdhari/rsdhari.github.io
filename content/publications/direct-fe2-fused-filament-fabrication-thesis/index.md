@@ -5,10 +5,10 @@ date: "2025-08-01"
 publication_types: ["thesis"]
 publication: {"name": "Griffith University"}
 citation: {"doi": "10.25904/1912/6073", "date": "2025/08/01"}
-summary: "This thesis develops a direct FE² approach for modelling failure in structures made by fused filament fabrication."
+summary: "This thesis develops a Direct FE² approach for modelling failure in structures made by fused filament fabrication."
 ---
 
-This thesis develops a direct FE² approach for modelling failure in structures made by fused filament fabrication.
+This thesis develops a Direct FE² approach for modelling failure in structures made by fused filament fabrication.
 
 ## Cite this work
 
