@@ -193,7 +193,7 @@
 
       <div class="prose prose-slate lg:prose-xl dark:prose-invert" data-pagefind-body>
         {{ with .Params.keywords }}
-          <p class="publication-keywords"><strong>Keywords</strong> · {{ delimit . " · " }}</p>
+          <p class="publication-keywords"><strong>Keywords:</strong> {{ delimit . " · " }}</p>
         {{ end }}
         {{ with .Section }}
           <span data-pagefind-filter="type" style="display:none;">{{ . }}</span>
