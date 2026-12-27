@@ -6,9 +6,10 @@ publication_types: ["article-journal"]
 publication: {"name": "Composite Structures", "volume": "366", "pages": "119180"}
 citation: {"doi": "10.1016/j.compstruct.2025.119180", "date": "2025/08", "journal": "Composite Structures", "volume": "366", "firstpage": "119180"}
 summary: "This paper examines regularisation in Direct FE² multiscale models for fused-filament fabricated parts."
+description: "Regularised Direct FE² models are compared with tests of printed PLA to evaluate strain localisation, numerical stability and tensile failure modes."
+keywords: ["Direct FE²", "Regularisation", "Strain localisation", "Element deletion", "Fused-filament fabrication"]
+research_summary: "This paper investigates how regularisation affects Direct FE² predictions of tensile failure in fused-filament fabricated polylactic acid (PLA). In the multiscale model, each representative volume element supplies the structural response while resolving damage at the scale of the printed microstructure. When the material softens and elements are deleted, strain can localise and destabilise the numerical solution. The authors compared regularised and unregularised simulations with conventional finite element models and tensile experiments on coupons printed at different raster angles. They assessed stiffness, strength and deformation modes to see whether numerical stabilisation also preserved the failure mechanism. The results show that the suitability of a regularisation scheme depends on the ductility and orientation of the specimen. Some schemes suppressed instability but gave an unrealistic damage pattern. The paper helps distinguish mesh and solver stability from physical fidelity when modelling progressive damage in additively manufactured polymers with Direct FE²."
 ---
-
-This paper examines regularisation in Direct FE² multiscale models for fused-filament fabricated parts.
 
 ## Cite this work
 

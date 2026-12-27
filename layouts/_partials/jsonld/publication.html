@@ -1,0 +1,55 @@
+{{- $page := .page -}}
+{{- $citation := $page.Params.citation -}}
+{{- $venue := $page.Params.publication -}}
+{{- $type := index ($page.Params.publication_types | default (slice "")) 0 -}}
+{{- $schemaType := index (dict "thesis" "Thesis" "chapter" "Chapter") $type | default "ScholarlyArticle" -}}
+{{- $schema := dict
+  "@context" "https://schema.org"
+  "@type" $schemaType
+  "headline" $page.Title
+  "description" .summary
+  "url" $page.Permalink
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" $page.Permalink)
+-}}
+{{- with $citation.date -}}
+  {{- $schema = merge $schema (dict "datePublished" (replace . "/" "-")) -}}
+{{- end -}}
+{{- with $citation.doi -}}
+  {{- $doiURL := printf "https://doi.org/%s" . -}}
+  {{- $schema = merge $schema (dict "sameAs" $doiURL "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .)) -}}
+{{- end -}}
+{{- with $page.Params.keywords -}}
+  {{- $schema = merge $schema (dict "keywords" .) -}}
+{{- end -}}
+{{- with $page.Params.research_summary -}}
+  {{- $schema = merge $schema (dict "abstract" .) -}}
+{{- end -}}
+{{- $authors := slice -}}
+{{- range $page.Params.authors -}}
+  {{- $author := dict "@type" "Person" "name" . -}}
+  {{- with index hugo.Data.publication_author_profiles . -}}
+    {{- $author = merge $author (dict "sameAs" .) -}}
+  {{- end -}}
+  {{- $authors = $authors | append $author -}}
+{{- end -}}
+{{- with $authors -}}
+  {{- $schema = merge $schema (dict "author" .) -}}
+{{- end -}}
+{{- if $citation.journal -}}
+  {{- $container := dict "@type" "Periodical" "name" $citation.journal -}}
+  {{- with $citation.volume -}}
+    {{- $container = dict "@type" "PublicationVolume" "volumeNumber" . "isPartOf" $container -}}
+  {{- end -}}
+  {{- with $citation.issue -}}
+    {{- $container = dict "@type" "PublicationIssue" "issueNumber" . "isPartOf" $container -}}
+  {{- end -}}
+  {{- $schema = merge $schema (dict "isPartOf" $container) -}}
+{{- else if and (eq $schemaType "Thesis") $venue.name -}}
+  {{- $schema = merge $schema (dict "sourceOrganization" (dict "@type" "Organization" "name" $venue.name)) -}}
+{{- else if $venue.name -}}
+  {{- $schema = merge $schema (dict "isPartOf" (dict "@type" "Book" "name" $venue.name)) -}}
+{{- end -}}
+{{- with $venue.pages -}}
+  {{- $schema = merge $schema (dict "pagination" .) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

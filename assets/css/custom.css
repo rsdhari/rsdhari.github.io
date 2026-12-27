@@ -109,6 +109,10 @@ body.page-wrapper a[href] {
   color: var(--publication-title-color);
 }
 
+.publication-details {
+  margin-block: 1rem 1.5rem;
+}
+
 .page-body {
   overflow-wrap: anywhere;
   padding-block-end: 2rem;
