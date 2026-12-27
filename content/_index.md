@@ -22,7 +22,7 @@ sections:
     design:
       columns: '1'
   - block: scholar-metrics
-    id: scholar-snapshot
+    id: metrics
   - block: collection
     id: publications
     content:

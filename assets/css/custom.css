@@ -6,10 +6,12 @@
   --text-weight: 400;
   --heading-weight: 600;
   --link-color: #174ea6;
+  --publication-title-color: #196619;
 }
 
 :root.dark {
   --link-color: #9dc3ff;
+  --publication-title-color: #79b979;
 }
 
 /* Keep Hugo Blox's component-specific typography on the same scale. */
@@ -99,12 +101,12 @@ body.page-wrapper :where(strong, b, [aria-current="page"]) {
   color: var(--link-color);
 }
 
-.page-body :where(.prose, .view-citation) a[href],
-#site-header .nav-link:hover,
-#site-header .nav-link:focus-visible,
-#site-header .nav-link.active {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+body.page-wrapper a[href] {
+  text-decoration: none;
+}
+
+.page-body .view-citation > a[href] {
+  color: var(--publication-title-color);
 }
 
 .page-body {
@@ -141,8 +143,25 @@ body.page-wrapper :where(strong, b, [aria-current="page"]) {
 }
 
 #research,
+#metrics,
 #publications {
   padding-block: 1.5rem;
+}
+
+#metrics h2 {
+  margin-bottom: 1rem;
+}
+
+.research-metrics > span:not([aria-hidden]) {
+  display: inline-block;
+}
+
+.research-metrics em {
+  font-style: italic;
+}
+
+#research-and-project-experience + table :is(ul, li) {
+  margin-block: 0;
 }
 
 #research > div:not(.home-section-bg),
