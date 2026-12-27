@@ -1,7 +1,7 @@
 hugoblox:
   schema: "2.0"
   identity:
-    name: Dr. RS Dhari
+    name: Dr. Rahul Singh Dhari
     type: person
     description: Research and publications by Rahul Singh Dhari in computational mechanics, materials modelling, and additive manufacturing.
   theme:
