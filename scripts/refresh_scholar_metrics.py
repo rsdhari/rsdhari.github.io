@@ -59,7 +59,13 @@ def validate(snapshot):
         raise ValueError("Invalid citation count or h-index")
     if observed > datetime.now(ZoneInfo("Australia/Perth")).date():
         raise ValueError("Snapshot date is in the future")
-    return {"citations": citations, "h_index": h_index, "date": observed.isoformat()}
+    validated = {"citations": citations, "h_index": h_index, "date": observed.isoformat()}
+    if "i10_index" in snapshot:
+        i10_index = snapshot["i10_index"]
+        if type(i10_index) is not int or not 0 <= i10_index <= citations // 10:
+            raise ValueError("Invalid i10-index")
+        validated["i10_index"] = i10_index
+    return validated
 
 
 def extract_snapshot(html, observed):
@@ -72,6 +78,7 @@ def extract_snapshot(html, observed):
         "citations": int(metrics["Citations"].replace(",", "")),
         "h_index": int(metrics["h-index"]),
         "date": observed.isoformat(),
+        "i10_index": int(metrics["i10-index"].replace(",", "")),
     })
 
 

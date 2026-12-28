@@ -1,8 +1,14 @@
 <p class="research-metrics">
   <span>Total Publications: <strong>22</strong></span><span aria-hidden="true"> | </span>
   <span>Journal Publications: <strong>19</strong></span><span aria-hidden="true"> | </span>
-  <span>Conference Proceedings: <strong>3</strong></span><br>
-  <span>Citations: <strong>393</strong></span><span aria-hidden="true"> | </span>
-  <span><em>h</em>-index: <strong>10</strong></span><span aria-hidden="true"> | </span>
-  <span><em>i10</em>-index: <strong>10</strong></span>
+  <span>Conference Proceedings: <strong>3</strong></span>
+  {{ with hugo.Data.scholar_metrics }}
+    <br>
+    <span>Citations: <strong>{{ .citations }}</strong></span><span aria-hidden="true"> | </span>
+    <span><em>h</em>-index: <strong>{{ .h_index }}</strong></span>
+    {{ if isset . "i10_index" }}
+      <span aria-hidden="true"> | </span><span><em>i10</em>-index: <strong>{{ .i10_index }}</strong></span>
+    {{ end }}
+    <span>(as of <time datetime="{{ .date }}">{{ time.Format "2 January 2006" .date }}</time>)</span>
+  {{ end }}
 </p>

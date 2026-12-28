@@ -141,6 +141,16 @@ body.page-wrapper a[href] {
   padding: 0;
 }
 
+#about .resume-biography a.w-12[aria-label] {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+#about .resume-biography a.w-12[aria-label] > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
 #about .profile-postnominals {
   font-size: 0.75em;
   font-weight: var(--text-weight);
