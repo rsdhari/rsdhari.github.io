@@ -190,8 +190,8 @@ body.page-wrapper .publication-table td a:is(:hover, :focus-visible) {
 }
 
 #about .resume-biography a.w-12[aria-label] {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.2rem;
+  height: 2.2rem;
 }
 
 #about .resume-biography a.w-12[aria-label] > svg {
