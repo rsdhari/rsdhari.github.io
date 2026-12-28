@@ -68,10 +68,6 @@
 
       {{ $pub := partial "functions/resolve_publication.html" . }}
       <div class="publication-details">
-        {{ with .Params.authors }}
-          {{ if isset $.Params "author_notes" }}{{ $.Store.Set "has_alpine" true }}{{ end }}
-          <p class="publication-byline">{{ partial "page_metadata_authors.html" $ }}</p>
-        {{ end }}
         {{ if not $pub.is_empty }}
           <p class="publication-venue">{{ $pub.display | markdownify }}{{ with $pub.publisher }}. {{ . | markdownify }}{{ end }}</p>
         {{ end }}
@@ -192,9 +188,6 @@
       {{end}}
 
       <div class="prose prose-slate lg:prose-xl dark:prose-invert" data-pagefind-body>
-        {{ with .Params.keywords }}
-          <p class="publication-keywords"><strong>Keywords:</strong> {{ delimit . " · " }}</p>
-        {{ end }}
         {{ with .Section }}
           <span data-pagefind-filter="type" style="display:none;">{{ . }}</span>
         {{ end }}
@@ -204,6 +197,9 @@
         {{ with .Params.research_summary }}
           <h2 id="research-summary">Research summary</h2>
           <p>{{ . }}</p>
+        {{ end }}
+        {{ with .Params.keywords }}
+          <p class="publication-keywords"><strong>Keywords:</strong> {{ delimit . " · " }}</p>
         {{ end }}
         {{ .Content }}
       </div>
