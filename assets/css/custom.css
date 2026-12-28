@@ -109,8 +109,42 @@ body.page-wrapper a[href] {
   text-decoration: none;
 }
 
-.page-body .view-citation > a[href] {
+.page-body .view-citation > a[href],
+.page-body .publication-title[href] {
   color: var(--publication-title-color);
+}
+
+.publication-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block-start: 1.5rem;
+  text-align: start;
+}
+
+.publication-table :is(th, td) {
+  padding-block: 0.6rem;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  vertical-align: top;
+  text-align: start;
+}
+
+.publication-table th:first-child {
+  width: 1%;
+  padding-inline-end: clamp(0.65rem, 3vw, 1.75rem);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.publication-table td a {
+  text-underline-offset: 0.15em;
+}
+
+body.page-wrapper .publication-table td a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.publication-table td div:last-child > a {
+  margin-inline-start: 0.5em;
 }
 
 .publication-details {
@@ -139,6 +173,16 @@ body.page-wrapper a[href] {
 
 #about .resume-biography {
   padding: 0;
+}
+
+#about .resume-biography p:has(+ p > a[href="https://www.auxeticslab.com/index.html"]) {
+  margin-block-end: 0.2rem;
+}
+
+#about .resume-biography p:has(> a[href="https://www.auxeticslab.com/index.html"]) {
+  margin-block-start: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
 }
 
 #about .resume-biography a.w-12[aria-label] {

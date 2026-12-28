@@ -1,0 +1,47 @@
+{{ define "main" }}
+  <div class="max-w-prose mx-auto flex justify-center">
+    <article class="prose prose-slate lg:prose-xl dark:prose-invert">
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+    </article>
+  </div>
+
+  {{ $publications := slice }}
+  {{ range .RegularPages }}
+    {{ $date := .Params.citation.date | default (.Date.Format "2006/01/02") }}
+    {{ $publications = $publications | append (dict "date" $date "page" .) }}
+  {{ end }}
+
+  <table class="publication-table">
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col">Publications</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range sort $publications "date" "desc" }}
+        {{ $item := .page }}
+        {{ $pub := partial "functions/resolve_publication.html" $item }}
+        <tr>
+          <th scope="row">{{ index (split .date "/") 0 }}</th>
+          <td>
+            <a class="publication-title" href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+            {{ with $item.Params.authors }}
+              <div>{{ partial "page_metadata_authors" $item }}</div>
+            {{ end }}
+            <div>
+              {{ with $pub.display_short }}{{ . | markdownify }}{{ end }}
+              {{ with $item.Params.citation.doi }}
+                <a href="https://doi.org/{{ . }}" aria-label="DOI for {{ $item.Title }}">DOI</a>
+              {{ end }}
+              {{ with $item.Resources.GetMatch "citation.bib" }}
+                <a href="{{ .RelPermalink }}" aria-label="BibTeX for {{ $item.Title }}">BibTeX</a>
+              {{ end }}
+            </div>
+          </td>
+        </tr>
+      {{ end }}
+    </tbody>
+  </table>
+{{ end }}
