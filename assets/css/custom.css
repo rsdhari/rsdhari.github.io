@@ -271,7 +271,7 @@ body.page-wrapper .publication-table td a:is(:hover, :focus-visible) {
 }
 
 #publications > .flex > .container {
-  max-width: min(100%, calc(50% + var(--container-3xl, 48rem) / 2));
+  max-width: min(100%, calc(75% + var(--container-3xl, 48rem) / 4));
 }
 
 .page-body .view-citation {
