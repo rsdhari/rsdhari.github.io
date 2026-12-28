@@ -11,13 +11,19 @@ image:
   preview_only: true
 ---
 
+## Motivation and aim
+
 A part made by fused-filament fabrication can fail through its printed roads or along the interfaces between them. Which path it takes depends in part on the angle between the roads and the load, and defects such as voids can alter local stresses. This doctoral project used Direct FE² to ask how much of the printed microstructure a model needs to resolve to predict where damage starts and how it develops into specimen-scale failure.
+
+## Methods
 
 The studies used microscopy to identify deposited roads, or rasters, and the regions between them. Representative volume elements built from the images ([Figure 1](#figure-1)) were coupled to structural models in Abaqus so that damage at the raster scale could affect the specimen response. The models were assessed against tensile tests at different raster angles, tests on specimens with deliberately introduced voids and compression tests on printed honeycombs. A follow-up study compared regularisation schemes with tensile results from double-notched specimens.
 
-The void study showed that resolving the local stress field around a defect did not guarantee an accurate prediction of specimen stiffness. The raster-angle study then identified a transition between failure within and between roads ([Figure 2](#figure-2)), although predictions of final strain had large errors at intermediate angles. The regularisation study showed that numerical stabilisation could also change the predicted fracture mechanism, with the choice of scheme depending on raster orientation and ductility. Together, the studies show where explicit microstructure adds insight and why both the force response and failure pattern are needed to assess the model.
-
 {{< project-figure number="1" src="raster-to-model.png" alt="Microscope images, binary segmentations and finite element meshes for 0° and 90° raster orientations." caption="Microscope images (left) were segmented (centre) to build representative volume elements (right) for 0° and 90° rasters." source="/publications/direct-fe2-failure-prediction" credit="Dhari et al. (2024), Figure 3" license="https://creativecommons.org/licenses/by/4.0/" license_name="CC BY 4.0" >}}
+
+## Findings and contribution
+
+The void study showed that resolving the local stress field around a defect did not guarantee an accurate prediction of specimen stiffness. The raster-angle study then identified a transition between failure within and between roads ([Figure 2](#figure-2)), although predictions of final strain had large errors at intermediate angles. The regularisation study showed that numerical stabilisation could also change the predicted fracture mechanism, with the choice of scheme depending on raster orientation and ductility. Together, the studies show where explicit microstructure adds insight and why both the force response and failure pattern are needed to assess the model.
 
 {{< project-figure number="2" src="fracture-comparison.png" alt="Seven raster angles compared across conventional finite element simulations, Direct FE² constituent-scale failure predictions and photographs of fractured tensile specimens." caption="Fracture patterns across seven raster angles, from conventional finite element simulations (top), Direct FE² (middle) and tensile tests (bottom)." source="/publications/direct-fe2-failure-prediction" credit="Dhari et al. (2024), Figure 7" license="https://creativecommons.org/licenses/by/4.0/" license_name="CC BY 4.0" >}}
 
