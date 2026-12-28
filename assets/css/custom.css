@@ -270,6 +270,10 @@ body.page-wrapper .publication-table td a:is(:hover, :focus-visible) {
   justify-content: flex-start;
 }
 
+#publications > .flex > .container {
+  max-width: min(100%, calc(50% + var(--container-3xl, 48rem) / 2));
+}
+
 .page-body .view-citation {
   width: 100%;
 }
