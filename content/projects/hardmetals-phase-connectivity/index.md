@@ -10,7 +10,7 @@ image:
   preview_only: true
 ---
 
-## Motivation and aim
+## Introduction
 
 Two tungsten carbide–cobalt (WC–Co) hardmetals can have the same cobalt content and still respond differently if their carbide grains form different networks. Phase fraction alone cannot tell us which paths carry load or where stresses will concentrate during cooling. This project asked how phase connectivity affects static loading and residual thermal stresses in hardmetals, and whether the same principle could be used to design printed structures made from two materials.
 

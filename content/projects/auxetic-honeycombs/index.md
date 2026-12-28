@@ -10,7 +10,7 @@ image:
   preview_only: true
 ---
 
-## Motivation and aim
+## Introduction
 
 Re-entrant honeycombs can contract sideways under compression, but they do not collapse in the same way under every loading direction. Measuring force and displacement alone can make it difficult to tell which changes in the response come from local yielding or densification. This project traced collapse from the first plastic hinges in the cell walls to the overall force response, then asked whether a classifier could identify the same mechanisms from simulation images.
 

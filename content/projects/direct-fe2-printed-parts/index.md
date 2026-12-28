@@ -11,7 +11,7 @@ image:
   preview_only: true
 ---
 
-## Motivation and aim
+## Introduction
 
 A part made by fused-filament fabrication can fail through its printed roads or along the interfaces between them. Which path it takes depends in part on the angle between the roads and the load, and defects such as voids can alter local stresses. This doctoral project used Direct FE² to ask how much of the printed microstructure a model needs to resolve to predict where damage starts and how it develops into specimen-scale failure.
 

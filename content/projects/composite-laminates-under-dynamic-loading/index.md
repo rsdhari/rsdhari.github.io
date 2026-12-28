@@ -10,7 +10,7 @@ image:
   preview_only: true
 ---
 
-## Motivation and aim
+## Introduction
 
 When a fibre-reinforced laminate is loaded rapidly, damage can develop in the fibres and matrix or spread along the interfaces between plies. The response depends on the stacking sequence, the material properties at the service temperature and how the load is transferred. This project examined these effects across a series of studies to establish what finite element models can explain about transient laminate behaviour and what assumptions matter when comparing designs.
 

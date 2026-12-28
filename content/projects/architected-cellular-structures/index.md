@@ -10,7 +10,7 @@ image:
   preview_only: true
 ---
 
-## Motivation and aim
+## Introduction
 
 Small changes to a cell’s three-dimensional shape can change how a cellular structure carries load. This project asked which features of that shape control the response, using two architectures that deform in different ways. The scutoid, a shape found in epithelial tissues, provided a way to study local wall buckling during compression. The elongated dodecahedron provided a way to study how strut geometry and porosity determine the elastic properties of a lattice.
 
