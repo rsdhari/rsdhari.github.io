@@ -135,6 +135,10 @@ body.page-wrapper a[href] {
   font-variant-numeric: tabular-nums;
 }
 
+.publication-table th {
+  font-weight: var(--heading-weight);
+}
+
 .publication-table td a {
   text-underline-offset: 0.15em;
 }

@@ -6,10 +6,13 @@
     </article>
   </div>
 
-  {{ $publications := slice }}
+  {{ $years := slice }}
+  {{ $byYear := newScratch }}
   {{ range .RegularPages }}
     {{ $date := .Params.citation.date | default (.Date.Format "2006/01/02") }}
-    {{ $publications = $publications | append (dict "date" $date "page" .) }}
+    {{ $year := index (split $date "/") 0 }}
+    {{ $years = $years | append $year }}
+    {{ $byYear.Add $year (slice (dict "date" $date "page" .)) }}
   {{ end }}
 
   <table class="publication-table">
@@ -19,29 +22,34 @@
         <th scope="col">Publications</th>
       </tr>
     </thead>
-    <tbody>
-      {{ range sort $publications "date" "desc" }}
-        {{ $item := .page }}
-        {{ $pub := partial "functions/resolve_publication.html" $item }}
-        <tr>
-          <th scope="row">{{ index (split .date "/") 0 }}</th>
-          <td>
-            <a class="publication-title" href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
-            {{ with $item.Params.authors }}
-              <div>{{ partial "page_metadata_authors" $item }}</div>
+    {{ range $year := sort (uniq $years) "value" "desc" }}
+      {{ $publications := sort ($byYear.Get $year) "date" "desc" }}
+      <tbody>
+        {{ range $index, $publication := $publications }}
+          {{ $item := $publication.page }}
+          {{ $pub := partial "functions/resolve_publication.html" $item }}
+          <tr>
+            {{ if eq $index 0 }}
+              <th scope="rowgroup" rowspan="{{ len $publications }}">{{ $year }}</th>
             {{ end }}
-            <div>
-              {{ with $pub.display_short }}{{ . | markdownify }}{{ end }}
-              {{ with $item.Params.citation.doi }}
-                <a href="https://doi.org/{{ . }}" aria-label="DOI for {{ $item.Title }}">DOI</a>
+            <td>
+              <a class="publication-title" href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+              {{ with $item.Params.authors }}
+                <div>{{ partial "page_metadata_authors" $item }}</div>
               {{ end }}
-              {{ with $item.Resources.GetMatch "citation.bib" }}
-                <a href="{{ .RelPermalink }}" aria-label="BibTeX for {{ $item.Title }}">BibTeX</a>
-              {{ end }}
-            </div>
-          </td>
-        </tr>
-      {{ end }}
-    </tbody>
+              <div>
+                {{ with $pub.display_short }}{{ . | markdownify }}{{ end }}
+                {{ with $item.Params.citation.doi }}
+                  <a href="https://doi.org/{{ . }}" aria-label="DOI for {{ $item.Title }}">DOI</a>
+                {{ end }}
+                {{ with $item.Resources.GetMatch "citation.bib" }}
+                  <a href="{{ .RelPermalink }}" aria-label="BibTeX for {{ $item.Title }}">BibTeX</a>
+                {{ end }}
+              </div>
+            </td>
+          </tr>
+        {{ end }}
+      </tbody>
+    {{ end }}
   </table>
 {{ end }}
