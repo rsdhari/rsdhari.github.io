@@ -16,7 +16,7 @@ When a fibre-reinforced laminate is loaded rapidly, damage can develop in the fi
 
 ## Methods
 
-The studies used progressive damage models that accounted for damage within and between plies, with predictions checked against published numerical or experimental benchmarks. They compared conventional and bioinspired stacking sequences, including a helicoidal arrangement ([Figure 1](#figure-1)), and examined temperature-dependent properties in basalt fibre–epoxy. A separate cross-ply study tested the sensitivity of the numerical response to how contact was represented.
+The studies used [progressive damage models][progressive-damage] that accounted for damage within and between plies, with predictions checked against published numerical or experimental benchmarks. They compared conventional and bioinspired stacking sequences, including a [helicoidal arrangement][fibonacci] ([Figure 1](#figure-1)), and examined [temperature-dependent properties][temperature] in basalt fibre–epoxy. A separate cross-ply study tested the sensitivity of the numerical response to how contact was represented.
 
 {{< project-figure number="1" src="helicoidal-concept.png" alt="Side and isometric views of a coloured spiral used to illustrate the concept of a helicoidal layup." caption="A spiral illustrates the idea of rotating the fibre direction from one ply to the next in a helicoidal laminate." source="/publications/fibonacci-inspired-composite-laminates" credit="Dhari et al. (2021), Figure 3" >}}
 
