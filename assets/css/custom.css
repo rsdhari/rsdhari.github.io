@@ -156,7 +156,7 @@ body.page-wrapper .publication-table td a:is(:hover, :focus-visible) {
 }
 
 .prose .project-figure {
-  width: 80%;
+  width: 60%;
   margin-inline: auto;
   scroll-margin-top: calc(var(--navbar-height, 4rem) + 1rem);
 }

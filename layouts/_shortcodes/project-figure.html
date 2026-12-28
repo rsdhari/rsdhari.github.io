@@ -9,7 +9,7 @@
 <figure class="project-figure" id="figure-{{ $number }}">
   <a href="{{ $image.RelPermalink }}" aria-label="Open full-size figure: {{ .Get "alt" }}">
     <img src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ .Get "alt" }}"
-      srcset="{{ $small.RelPermalink }} 640w, {{ $display.RelPermalink }} 1100w" sizes="(max-width: 1080px) calc(80vw - 38.4px), 826px"
+      srcset="{{ $small.RelPermalink }} 640w, {{ $display.RelPermalink }} 1100w" sizes="(max-width: 1080px) calc(60vw - 28.8px), 620px"
       loading="lazy" decoding="async">
   </a>
   <figcaption>
