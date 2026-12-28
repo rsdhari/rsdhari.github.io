@@ -14,7 +14,7 @@ sections:
     content:
       title: About me
       text: |-
-        Dr Rahul Singh Dhari is a Research Associate in the School of Civil and Mechanical Engineering at Curtin University. He uses finite element analysis and experiments to understand how material structure influences mechanical behaviour and failure. His current research examines how the connectivity of tungsten carbide and cobalt phases affects residual thermal stresses in hardmetals. He also applies multiscale modelling to predict failure in parts made by fused filament fabrication and studies how auxetic structures and composite laminates deform under load. He uses Python to automate simulation workflows and analyse the resulting simulation data across different material and loading conditions.
+        Dr Rahul Singh Dhari is currently appointed as a Research Associate in the School of Civil and Mechanical Engineering at Curtin University, where he studies how the connectivity of tungsten carbide and cobalt affects residual thermal stresses in hardmetals. His master’s research examined the response of fibre-reinforced composite laminates to impact and blast loading. He completed his PhD in Mechanical Engineering at Griffith University in 2025, developing Direct FE² models to predict failure in 3D-printed polymer parts and evaluating them against mechanical test results. At Griffith, he also taught engineering and received a 2024 Student Experience of Teaching Survey Commendation.
     design:
       columns: '1'
   - block: scholar-metrics
