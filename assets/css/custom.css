@@ -166,6 +166,10 @@ body.page-wrapper .publication-table td a:is(:hover, :focus-visible) {
   height: auto;
 }
 
+.prose .project-figure figcaption {
+  font-size: 0.875rem;
+}
+
 .page-body {
   overflow-wrap: anywhere;
   padding-block-end: 2rem;
