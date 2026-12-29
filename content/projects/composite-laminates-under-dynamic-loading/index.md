@@ -6,7 +6,7 @@ reading_time: false
 show_breadcrumb: true
 share: false
 image:
-  filename: helicoidal-concept.png
+  filename: laminate-architectures.png
   preview_only: true
 ---
 
@@ -16,15 +16,19 @@ When a fibre-reinforced laminate is loaded rapidly, damage can develop in the fi
 
 ## Methods
 
-The studies used [progressive damage models][progressive-damage] that accounted for damage within and between plies, with predictions checked against published numerical or experimental benchmarks. They compared conventional and bioinspired stacking sequences, including a [helicoidal arrangement][fibonacci] ([Figure 1](#figure-1)), and examined [temperature-dependent properties][temperature] in basalt fibre–epoxy. A separate cross-ply study tested the sensitivity of the numerical response to how contact was represented.
+The [progressive-damage and optimisation study][progressive-damage] and the [bioinspired stacking study][fibonacci] used Abaqus/Explicit with a Fortran VUMAT material subroutine. The continuum damage model used separate criteria for fibre and matrix failure in tension and compression, with progressive stiffness degradation after damage initiated. A surface-based cohesive model represented delamination between plies using the Benzeggagh–Kenane mixed-mode fracture criterion.
 
-{{< project-figure number="1" src="helicoidal-concept.png" alt="Side and isometric views of a coloured spiral used to illustrate the concept of a helicoidal layup." caption="A spiral illustrates the idea of rotating the fibre direction from one ply to the next in a helicoidal laminate." source="/publications/fibonacci-inspired-composite-laminates" credit="Dhari et al. (2021), Figure 3" >}}
+Python scripts automated model setup and job execution for different layups. The optimisation study linked Abaqus/Explicit to the DEAP evolutionary optimisation library and read the Abaqus output database to evaluate candidate stacking sequences. The bioinspired study compared four Fibonacci-based architectures ([Figure 1](#figure-1)) with conventional cross-ply and quasi-isotropic layups.
+
+The [temperature study][temperature] estimated temperature-dependent lamina properties for basalt fibre–epoxy using micromechanics and Huang’s bridging model. VUMAT represented material damage, and the VDLOAD subroutine applied the transient pressure in the blast simulations. The [cross-ply study][cross-ply] combined an elastoplastic progressive damage model with cohesive interfaces and compared rigid and deformable impactors to examine how the impactor idealisation influenced the laminate response. Predictions were checked against published experimental or numerical benchmarks.
+
+{{< project-figure number="1" src="laminate-architectures.png" alt="Four computer-generated ply stacks with different arrangements of ply groups and fibre directions." caption="The four laminate architectures compared in the bioinspired stacking study." source="/publications/fibonacci-inspired-composite-laminates" credit="Dhari, Patel, Wang and Hazell (2021), Figure 5" >}}
 
 ## Findings and contribution
 
-The progressive-damage study established a basis for comparing fibre arrangements, which the Fibonacci-inspired study extended by evaluating load, displacement, energy absorption and the distribution of damage across different layups ([Figure 2](#figure-2)). The basalt fibre–epoxy study showed why temperature and layup need to be considered together for the materials and conditions examined. The cross-ply study showed that contact assumptions affected how energy was distributed during loading. Taken together, the studies explain why a laminate comparison needs several response measures and a clear account of material and contact assumptions.
+The progressive-damage study compared predicted damage on the front and back faces of the laminates with experimental observations ([Figure 2](#figure-2)). The Fibonacci-inspired study extended the comparison across layups using load, displacement, energy absorption and the distribution of damage. The basalt fibre–epoxy study showed why temperature and layup need to be considered together for the materials and conditions examined. The cross-ply study showed that contact assumptions affected how energy was distributed during loading. Taken together, the studies explain why a laminate comparison needs several response measures and a clear account of material and contact assumptions.
 
-{{< project-figure number="2" src="laminate-architectures.png" alt="Four computer-generated ply stacks with different arrangements of ply groups and fibre directions." caption="Examples of the four laminate architectures compared in the bioinspired stacking study." source="/publications/fibonacci-inspired-composite-laminates" credit="Dhari et al. (2021), Figure 5" >}}
+{{< project-figure number="2" src="laminate-damage-comparison.png" alt="Experimental photographs on the left and simulated damage contours on the right for the front and back faces of the 2D/epoxy and 4D/epoxy laminates." caption="Observed damage (left) and simulated damage (right) on the front and back faces of the 2D/epoxy and 4D/epoxy laminates." source="/publications/progressive-damage-in-fibrous-composites" credit="Dhari, Patel, Wang and Hazell (2021), Figure 6" >}}
 
 ## Related publications
 
