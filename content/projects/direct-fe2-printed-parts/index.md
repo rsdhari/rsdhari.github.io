@@ -33,7 +33,7 @@ The void study showed that resolving the local stress field around a defect did 
 
 ## Supervision and funding
 
-This project was completed as part of Rahul Singh Dhari’s PhD at Griffith University under the supervision of Dr Zia Javanbakht and Associate Professor Wayne Hall. The doctoral research was supported by the [Griffith University Postgraduate Research Scholarship][guprs] (GUPRS) and the [Griffith University International Postgraduate Research Scholarship][guiprs] (GUIPRS).
+This project was completed as part of Rahul Singh Dhari’s PhD at Griffith University under the supervision of [Dr Zia Javanbakht][zia] and [Associate Professor Wayne Hall][wayne]. The doctoral research was supported by the [Griffith University Postgraduate Research Scholarship][guprs] (GUPRS) and the [Griffith University International Postgraduate Research Scholarship][guiprs] (GUIPRS).
 
 ## Related publications
 
@@ -48,3 +48,5 @@ This project was completed as part of Rahul Singh Dhari’s PhD at Griffith Univ
 [voids]: {{< relref "/publications/direct-fe2-analysis-of-printed-voids" >}}
 [guprs]: https://www.griffith.edu.au/research-study/scholarships/guprs
 [guiprs]: https://www.griffith.edu.au/research-study/scholarships/guiprs
+[zia]: https://experts.griffith.edu.au/6935-zia-javanbakht/about
+[wayne]: https://experts.griffith.edu.au/7400-wayne-hall
