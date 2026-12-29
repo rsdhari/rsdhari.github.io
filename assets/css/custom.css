@@ -224,10 +224,26 @@ body.page-wrapper .publication-table td a:is(:hover, :focus-visible) {
   scroll-margin-top: calc(var(--navbar-height, 4rem) + 1rem);
 }
 
+.prose .project-figure-pair {
+  width: 100%;
+}
+
+.project-figure-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1rem);
+}
+
 .project-figure img {
   width: 100%;
   height: auto;
   margin-block-end: 0;
+}
+
+.project-figure-panels img {
+  display: block;
+  margin-block: 0;
 }
 
 .prose .project-figure figcaption {

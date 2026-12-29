@@ -1,20 +1,34 @@
-{{- $src := .Get "src" -}}
 {{- $number := .Get "number" -}}
-{{- $image := .Page.Resources.GetMatch $src -}}
-{{- if not $image -}}
-  {{- errorf "Project figure %q not found at %s" $src .Position -}}
-{{- else -}}
-{{- $display := $image.Resize "1100x webp q92" -}}
-{{- $small := $image.Resize "640x webp q92" -}}
-<figure class="project-figure" id="figure-{{ $number }}">
-  <a href="{{ $image.RelPermalink }}" aria-label="Open full-size figure: {{ .Get "alt" }}">
-    <img src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ .Get "alt" }}"
-      srcset="{{ $small.RelPermalink }} 640w, {{ $display.RelPermalink }} 1100w" sizes="(max-width: 1080px) calc(60vw - 28.8px), 620px"
-      loading="lazy" decoding="async">
-  </a>
+{{- $second := .Get "second_src" -}}
+{{- $panels := slice (dict "src" (.Get "src") "alt" (.Get "alt") "sizes" "(max-width: 1080px) calc(60vw - 28.8px), 620px") -}}
+{{- if $second -}}
+  {{- $panels = slice
+    (dict "src" (.Get "src") "alt" (.Get "alt") "sizes" "(max-width: 1080px) 60vw, 635px")
+    (dict "src" $second "alt" (.Get "second_alt") "sizes" "(max-width: 1080px) 38vw, 385px") -}}
+{{- end -}}
+<figure class="project-figure{{ if $second }} project-figure-pair{{ end }}" id="figure-{{ $number }}">
+  {{ if $second }}<div class="project-figure-panels">{{ end }}
+  {{ range $panels }}
+    {{ $image := $.Page.Resources.GetMatch .src }}
+    {{ if not $image }}
+      {{ errorf "Project figure %q not found at %s" .src $.Position }}
+    {{ else }}
+      {{ $display := $image.Resize "1100x webp q92" }}
+      {{ $small := $image.Resize "640x webp q92" }}
+      <a href="{{ $image.RelPermalink }}" aria-label="Open full-size figure: {{ .alt }}">
+        <img src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ .alt }}"
+          srcset="{{ $small.RelPermalink }} 640w, {{ $display.RelPermalink }} 1100w" sizes="{{ .sizes }}"
+          loading="lazy" decoding="async">
+      </a>
+    {{ end }}
+  {{ end }}
+  {{ if $second }}</div>{{ end }}
   <figcaption>
     <strong>Figure {{ $number }}.</strong> {{ .Get "caption" }} Reproduced from <a href="{{ relref .Page (.Get "source") }}">{{ .Get "credit" }}</a>{{ with .Get "license" }},
     <a href="{{ . }}">{{ $.Get "license_name" }}</a>{{ end }}.
+    {{ if $second }}
+      {{ .Get "second_caption" }} Reproduced from <a href="{{ relref .Page (.Get "second_source") }}">{{ .Get "second_credit" }}</a>{{ with .Get "second_license" }},
+      <a href="{{ . }}">{{ $.Get "second_license_name" }}</a>{{ end }}.
+    {{ end }}
   </figcaption>
 </figure>
-{{- end -}}
