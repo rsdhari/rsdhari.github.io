@@ -16,7 +16,9 @@ Small changes to a cell’s three-dimensional shape can change how a cellular st
 
 ## Methods
 
-The scutoid study used finite element models of a four-cell assembly and varied the position of the transition vertex where neighbouring cells change contact along their height ([Figure 1, left](#figure-1)). The elongated-dodecahedron study varied porosity, strut aspect ratio and parent material in finite element models of a lattice unit cell. It compared the predicted elastic properties with analytical estimates and published trends.
+The scutoid study used finite element models of a four-cell assembly and varied the position of the transition vertex where neighbouring cells change contact along their height ([Figure 1, left](#figure-1)). The simulations represented 2024-O aluminium alloy using the Johnson–Cook plasticity model.
+
+The elongated-dodecahedron study varied porosity, strut aspect ratio and parent material in finite element models of a lattice unit cell. The struts were modelled as isotropic linear-elastic solids. The six candidate implant materials were Ti–6Al–4V, a cobalt–chromium–molybdenum alloy, calcium hydroxyapatite, silicon carbide, ultra-high-molecular-weight polyethylene (UHMWPE) and polylactic acid (PLA). The predicted elastic properties were checked against analytical estimates and published trends.
 
 {{< project-figure number="1"
     src="scutoid-prototypes.png" alt="A digital model and a photograph of a pair of interlocking scutoid prototypes."
