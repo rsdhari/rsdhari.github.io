@@ -6,8 +6,6 @@ show_breadcrumb: false
 share: false
 ---
 
-## Technical skills
-
 - **Computational modelling.** Thermomechanical and multiscale modelling, progressive damage and failure modelling.
 - **Simulation and meshing.** Abaqus, Ansys Mechanical, Ansys Fluent, CalculiX and Gmsh.
 - **Abaqus user subroutines.** VUMAT/UMAT, VUSDFLD/USDFLD, VDLOAD/DLOAD and VDFLUX/DFLUX.
