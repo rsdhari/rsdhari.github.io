@@ -37,10 +37,10 @@ This project was completed as part of Rahul Singh Dhari’s PhD at Griffith Univ
 
 ## Related publications
 
-- Dhari et al. (2024). [Direct FE² failure prediction of fused-filament fabricated parts][failure]. *Engineering Failure Analysis*.
-- Dhari et al. (2025). [Regularisation in Direct FE² multiscale modelling of fused-filament fabricated parts][regularisation]. *Composite Structures*.
-- Dhari (2025). [Direct FE² failure modelling of fused-filament fabricated structures][thesis]. PhD thesis, Griffith University.
-- Dhari et al. (2026). [Direct FE² analysis of additively manufactured parts with voids][voids]. *Materials Today: Proceedings*.
+- [Direct FE² failure prediction of fused-filament fabricated parts][failure]
+- [Regularisation in Direct FE² multiscale modelling of fused-filament fabricated parts][regularisation]
+- [Direct FE² failure modelling of fused-filament fabricated structures][thesis]
+- [Direct FE² analysis of additively manufactured parts with voids][voids]
 
 [failure]: {{< relref "/publications/direct-fe2-failure-prediction" >}}
 [regularisation]: {{< relref "/publications/direct-fe2-regularisation" >}}
