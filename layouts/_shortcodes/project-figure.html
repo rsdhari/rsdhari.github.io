@@ -3,10 +3,10 @@
 {{- $panels := slice (dict "src" (.Get "src") "alt" (.Get "alt") "sizes" "(max-width: 1080px) calc(60vw - 28.8px), 620px") -}}
 {{- if $second -}}
   {{- $panels = slice
-    (dict "src" (.Get "src") "alt" (.Get "alt") "sizes" "(max-width: 1080px) 60vw, 635px")
-    (dict "src" $second "alt" (.Get "second_alt") "sizes" "(max-width: 1080px) 38vw, 385px") -}}
+    (dict "src" (.Get "src") "alt" (.Get "alt") "sizes" "(max-width: 1080px) calc(37vw - 20px), 380px")
+    (dict "src" $second "alt" (.Get "second_alt") "sizes" "(max-width: 1080px) calc(23vw - 15px), 230px") -}}
 {{- end -}}
-<figure class="project-figure{{ if $second }} project-figure-pair{{ end }}" id="figure-{{ $number }}">
+<figure class="project-figure" id="figure-{{ $number }}">
   {{ if $second }}<div class="project-figure-panels">{{ end }}
   {{ range $panels }}
     {{ $image := $.Page.Resources.GetMatch .src }}
@@ -24,10 +24,10 @@
   {{ end }}
   {{ if $second }}</div>{{ end }}
   <figcaption>
-    <strong>Figure {{ $number }}.</strong> {{ .Get "caption" }} Reproduced from <a href="{{ relref .Page (.Get "source") }}">{{ .Get "credit" }}</a>{{ with .Get "license" }},
+    <strong>Figure {{ $number }}.</strong> {{ .Get "caption" }} {{ if $second }}Left panel reproduced from{{ else }}Reproduced from{{ end }} <a href="{{ relref .Page (.Get "source") }}">{{ .Get "credit" }}</a>{{ with .Get "license" }},
     <a href="{{ . }}">{{ $.Get "license_name" }}</a>{{ end }}.
     {{ if $second }}
-      {{ .Get "second_caption" }} Reproduced from <a href="{{ relref .Page (.Get "second_source") }}">{{ .Get "second_credit" }}</a>{{ with .Get "second_license" }},
+      Right panel reproduced from <a href="{{ relref .Page (.Get "second_source") }}">{{ .Get "second_credit" }}</a>{{ with .Get "second_license" }},
       <a href="{{ . }}">{{ $.Get "second_license_name" }}</a>{{ end }}.
     {{ end }}
   </figcaption>

@@ -224,10 +224,6 @@ body.page-wrapper .publication-table td a:is(:hover, :focus-visible) {
   scroll-margin-top: calc(var(--navbar-height, 4rem) + 1rem);
 }
 
-.prose .project-figure-pair {
-  width: 100%;
-}
-
 .project-figure-panels {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);

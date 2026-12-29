@@ -20,10 +20,9 @@ The scutoid study used finite element models of a four-cell assembly and varied 
 
 {{< project-figure number="1"
     src="scutoid-prototypes.png" alt="A digital model and a photograph of a pair of interlocking scutoid prototypes."
-    caption="Left, a digital model and a printed pair of interlocking scutoids."
+    caption="A digital model and a printed pair of interlocking scutoids (left) and a finite element mesh of an elongated-dodecahedron unit cell (right)."
     source="/publications/scutoid-based-cellular-structures" credit="Dhari and Patel (2022), Figure 2"
     second_src="elongated-dodecahedron.png" second_alt="Finite element mesh of an elongated-dodecahedron cell built from interconnected cylindrical struts."
-    second_caption="Right, the finite element mesh of an elongated-dodecahedron unit cell used in the elastic simulations."
     second_source="/publications/elongated-dodecahedron-porous-structures" second_credit="Pal et al. (2026), Figure 1"
     second_license="https://creativecommons.org/licenses/by/4.0/" second_license_name="CC BY 4.0"
 >}}
